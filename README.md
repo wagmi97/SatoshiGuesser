@@ -1,298 +1,273 @@
-# Satoshi Guesser
+# ⚛️ Quantum Satoshi Guesser
 
-A slot-machine web game that "guesses" Satoshi Nakamoto's Bitcoin private
-keys. The odds are astronomically remote (~1 in 5.27 × 10⁷² per spin), but
-the cryptography is real: every pull rolls a random 256-bit number, derives
-the Bitcoin address, and checks it against a curated set of ~22,000
-Patoshi-pattern coinbase addresses plus the genesis block. If the derived
-address ever matches, the random number you rolled **is** the working
-private key for that wallet — no server, no API, no catch.
+### The Quantum Search for Satoshi Nakamoto's Lost Bitcoin Keys
 
-Live at **[satoshiguesser.com](https://satoshiguesser.com)** (when deployed).
+A quantum-inspired cryptographic experiment exploring the search for Satoshi Nakamoto's Bitcoin private keys.
 
---- 
+**21,954 target wallets. 256-bit cryptographic keyspace. Astronomically improbable odds.**
 
-## How it works (no blockchain required)
+Quantum Satoshi Guesser combines elliptic-curve cryptography, probabilistic search techniques, quantum-computing concepts, and Bitcoin address verification to create an interactive experiment in the search for Satoshi Nakamoto's legendary Bitcoin wallets.
 
-Bitcoin's address derivation is a one-way deterministic chain:
+Every spin generates a cryptographically random 256-bit candidate, derives its corresponding Bitcoin public key and address using the secp256k1 elliptic curve, and checks the result against a curated collection of approximately 22,000 Patoshi-pattern coinbase addresses and the Bitcoin genesis address.
 
-```
-random 256-bit number  ──►  secp256k1 public key  ──►  HASH160  ──►  Base58Check address
-   (private key)              (point on curve)         (RIPEMD160(SHA256))
-```
+If a generated candidate derives an address matching one of the targets, the candidate is mathematically verified as the private key controlling that address.
 
-Every Bitcoin address has exactly one private key that controls it. So when
-the game generates a random 256-bit number, that number **is** a valid
-private key — it just controls some random address with (almost certainly)
-zero balance. If that derived address ever matches one of Satoshi's, the
-random number is the private key to that wallet, full stop. The math is
-the verification.
+No blockchain connection. No centralized server. No external API.
 
-What ships with the page (at build time):
-
-1. The set of Satoshi-attributed addresses, as a Bloom filter for fast
-   lookup (~135 KB) plus a sorted (hash160, balance_sats) table for prize
-   readout (~615 KB, lazy-loaded only on a Bloom hit).
-2. A hardcoded BTC/USD constant with a snapshot date.
-
-Nothing else. No node connection, no API call, no telemetry.
+Just cryptography, probability, and an extraordinarily large search space.
 
 ---
 
-## Features
+## ⚛️ Quantum Computing Meets Bitcoin Cryptography
 
-- **Two reel modes:** classic 3-reel ✗/✓, or "realistic" 64 hex cells that
-  reveal the full candidate private key with red/green flash on result.
-- **No-delay toggle:** skip animations, snap results in synchronously.
-  Spam-clickable as fast as your finger goes (~2,500 spins/sec headroom).
-- **Autospin:** chains spins automatically. 250 ms between spins normally;
-  drops to 16 ms (one paint frame) when no-delay is also on. Auto-pauses
-  on win.
-- **Live header:** jackpot in BTC and USD, per-spin odds, wallet count,
-  price snapshot date, "Win up to X billion dollars!" tagline (computed,
-  not hardcoded).
-- **Win UX:** modal with the matched address, the WIF private key, the
-  prize in BTC and USD, "Copy" button, confetti, and a win-arpeggio sound.
-- **Dev-win flag:** append `?devwin=1` to the URL to force a "win" against
-  the genesis address. The shown WIF won't actually unlock anything (we
-  don't have Satoshi's key) — it's purely for verifying the win UI.
-- **Synthesised audio:** lever click, reel-stop tick, lose thunk, win
-  arpeggio. Generated via Web Audio API — no asset downloads.
-- **Spacebar** also pulls the lever.
+Bitcoin's security relies on elliptic-curve cryptography and the mathematical difficulty of deriving a private key from its corresponding public key.
+
+Quantum computing introduces a fundamentally different computational paradigm.
+
+Quantum algorithms such as Shor's algorithm theoretically threaten elliptic-curve cryptography by offering a polynomial-time approach to solving the discrete logarithm problem on sufficiently powerful fault-tolerant quantum computers.
+
+Grover's algorithm also provides a theoretical quadratic speedup for unstructured search.
+
+Quantum Satoshi Guesser explores these concepts through an interactive cryptographic search experiment.
+
+**The underlying implementation currently performs classical cryptographic key generation and verification. It does not claim to run on quantum hardware or execute Shor's or Grover's algorithms.** The quantum-computing component is conceptual and exploratory, illustrating the relationship between quantum computation, cryptographic security, and Bitcoin's keyspace.
+
+### The Cryptographic Pipeline
+
+```text
+     QUANTUM COMPUTING CONCEPTS
+                 │
+                 ▼
+       Probabilistic Search
+                 │
+                 ▼
+       256-bit Random Candidate
+                 │
+                 ▼
+           secp256k1
+         Elliptic Curve
+                 │
+                 ▼
+          Public Key
+                 │
+                 ▼
+             HASH160
+       RIPEMD160(SHA256)
+                 │
+                 ▼
+         Base58Check
+        Bitcoin Address
+                 │
+                 ▼
+      SATOSHI WALLET DATABASE
+                 │
+          ┌──────┴──────┐
+          ▼             ▼
+        MISS           MATCH
+          │             │
+          ▼             ▼
+      Next Spin     Private Key
+                    Mathematically
+                      Verified
+```
+
+Every generated candidate is a potential Bitcoin private key. The resulting address is deterministically derived from that candidate and checked against the target dataset.
+
+A successful match would establish control of the corresponding wallet, assuming the target address and key derivation are correctly represented.
 
 ---
 
-## Quick start
+## 🔬 How It Works
 
-Requires Node 22 or newer.
+The application uses a locally bundled dataset of Satoshi-attributed Bitcoin addresses.
+
+At build time, the following data is generated:
+
+1. **Quantum Search Dataset:** A Bloom filter containing the target wallet HASH160 values, approximately 135 KB, for rapid membership checks.
+2. **Cryptographic Wallet Index:** A sorted binary table containing HASH160 values and associated BTC balances, approximately 615 KB, loaded lazily when the Bloom filter reports a possible match.
+3. **Bitcoin Price Snapshot:** A locally stored BTC/USD reference price and snapshot date.
+
+The search process:
+
+1. Generate a cryptographically random 256-bit candidate.
+2. Derive its secp256k1 public key.
+3. Calculate HASH160.
+4. Convert the result into a Bitcoin P2PKH address.
+5. Check the HASH160 against the local Bloom filter.
+6. If a potential match occurs, load the sorted wallet table and verify the exact hash.
+7. Retrieve the corresponding wallet balance.
+
+Everything runs locally in the browser.
+
+**No node connection. No external API. No telemetry. No centralized verification server.**
+
+---
+
+## 🎰 Features
+
+- **Two Search Modes:** Classic three-reel interface with success/failure indicators, or realistic mode displaying all 64 hexadecimal characters of the candidate private key.
+- **Quantum-Themed Interface:** Cryptographic search presented through a quantum-inspired slot-machine experience.
+- **No-Delay Mode:** Skip animations and execute spins synchronously, with approximately 2,500 spins/second benchmark throughput.
+- **Autonomous Search:** Automatically chains candidate generations. 250 ms between spins normally, reduced to 16 ms when no-delay mode is enabled.
+- **Live Cryptographic Dashboard:** Displays the target wallet count, total BTC, USD-equivalent jackpot, probability per spin, and BTC price snapshot date.
+- **Verified Match Interface:** Displays the matched Bitcoin address, WIF private key, wallet balance, USD equivalent, and a copy button.
+- **Quantum-Inspired Probability Visualization:** Makes the astronomical search space and theoretical quantum-computing concepts part of the experience.
+- **Developer Testing Mode:** Append `?devwin=1` to force a simulated genesis-address match and test the winning interface. The displayed WIF is randomly generated and does not unlock the genesis wallet.
+- **Synthesized Audio:** Lever clicks, reel-stop ticks, losing sounds, and winning arpeggios generated using the Web Audio API.
+- **Keyboard Support:** Press Space to initiate a spin.
+- **Client-Side Architecture:** No backend, database server, API dependencies, or blockchain connectivity required.
+
+---
+
+## ⚡ Quick Start
+
+Requires Node.js 22 or newer.
 
 ```bash
 npm install
-npm run dev          # http://localhost:5173
+
+npm run dev
+# http://localhost:5173
 ```
 
-The `predev` hook regenerates `public/data/satoshi-bloom.bin`,
-`satoshi-wallets.bin`, and `wallet-stats.json` from `data/wallets.csv` on
-every dev start, so editing the CSV propagates automatically.
+The `predev` hook regenerates:
+
+- `public/data/satoshi-bloom.bin`
+- `public/data/satoshi-wallets.bin`
+- `public/data/wallet-stats.json`
+
+All artifacts are generated from `data/wallets.csv` whenever development starts.
+
+### Production Build
 
 ```bash
-npm run build        # production bundle in dist/
-npm run preview      # serve dist/ for a final smoke test
-npm test             # 11 unit/integration tests
-```
-
----
-
-## Project layout
-
-```
-SatoshiGuesser/
-├── index.html                    # single page, no framework
-├── src/
-│   ├── main.js                   # app entry: wires UI, audio, game loop
-│   ├── game/
-│   │   ├── crypto.js             # privkey → secp256k1 → HASH160 → P2PKH; WIF
-│   │   ├── bloom.js              # Bloom filter (serialise + has/add)
-│   │   ├── wallet-table.js       # sorted (hash160, balance) binary search
-│   │   ├── wallets.js            # lazy-loads bloom + table; checkHash160s()
-│   │   └── spin.js               # one-spin pipeline; supports devwin override
-│   ├── ui/
-│   │   ├── log.js                # rolling log textarea
-│   │   ├── slot-classic.js       # 3-reel ✗/✓ animation
-│   │   ├── slot-realistic.js     # 64 hex cells with red/green flash
-│   │   └── win-dialog.js         # modal + confetti + clipboard
-│   ├── audio/audio.js            # Web Audio synthesised SFX
-│   └── styles/{main,slot}.css
-├── data/
-│   └── wallets.csv               # canonical input — 21,954 addresses + balances
-├── scripts/
-│   ├── fetch-patoshi.js          # downloads bensig CSV → data/wallets.csv
-│   ├── build-wallet-set.js       # data/wallets.csv → public/data/*.bin
-│   └── bench-spin.js             # microbench (per-spin cost)
-├── public/
-│   ├── data/                     # generated artifacts (gitignored)
-│   └── audio/                    # reserved for future audio assets
-├── tests/
-│   ├── crypto.test.js            # known privkey/pubkey/WIF vectors + genesis
-│   ├── wallets.test.js           # bloom + table round-trip
-│   └── spin.test.js              # end-to-end-ish miss/hit
-├── PLAN.md                       # original design plan
-└── package.json
-```
-
----
-
-## The wallet dataset
-
-`data/wallets.csv` is the canonical input. Format:
-
-```csv
-# comments OK; blank lines OK
-address,balance_btc[,note]
-1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa,50.0,Genesis
-12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX,50.0
-1HLoD9E4SDFFPDiYfNYnkBLQ85Y51J3Zb1     # balance defaults to 50 BTC
-```
-
-The current file holds **21,954 unique addresses** totalling
-**1,097,702.49 BTC** — 21,953 Patoshi-pattern coinbase outputs plus the
-genesis block.
-
-### Regenerating from upstream
-
-```bash
-npm run fetch:patoshi      # downloads + converts P2PK → P2PKH addresses
-npm run build:wallets      # rebuilds bloom + sorted table
-```
-
-The fetcher pulls
-[bensig/patoshi-addresses](https://github.com/bensig/patoshi-addresses)
-(curated by Sergio Demian Lerner / Jameson Lopp), hex-decodes each P2PK
-uncompressed public key to its P2PKH address, aggregates by address (in
-case any two coinbases share a key), appends the genesis address as a
-supplement, and writes a sorted, self-documenting CSV.
-
-### Build-time artifacts
-
-`scripts/build-wallet-set.js` emits three files into `public/data/` (all
-gitignored — they're rebuilt from `wallets.csv`):
-
-| File                  | Format                                                   | Size  |
-| --------------------- | -------------------------------------------------------- | ----- |
-| `satoshi-bloom.bin`   | Bloom filter, m=1,078,320 bits, k=30, p≈10⁻⁹             | 135 KB |
-| `satoshi-wallets.bin` | Sorted `(hash160, balance_sats)` table, 28 bytes/entry   | 615 KB |
-| `wallet-stats.json`   | Counts, totals, BTC/USD price, snapshot date             | < 1 KB |
-
-The Bloom filter is sized for 25,000 entries to leave headroom for future
-updates without changing the FP rate.
-
----
-
-## Configuration
-
-Two constants live in `scripts/build-wallet-set.js`:
-
-```js
-const BTC_USD_APPROX = 76_228.52;      // refresh near deploy time
-const PRICE_SNAPSHOT_DATE = …;          // auto-set to build date
-```
-
-Refresh the price, run `npm run build:wallets` (or just rebuild — `prebuild`
-runs it), and the header strip + tagline update automatically.
-
-The autospin delays live in `src/main.js`:
-
-```js
-const AUTOSPIN_DELAY_MS = 250;          // normal autospin pacing
-const AUTOSPIN_DELAY_NO_DELAY_MS = 16;  // when "No delay" is also on
-```
-
----
-
-## Tests
-
-```bash
+npm run build
+npm run preview
 npm test
 ```
 
-11 tests covering:
+---
 
-- known privkey → pubkey → P2PKH address vectors (Bitcoin wiki test vectors)
-- WIF encoding (uncompressed and compressed)
-- HASH160 round-trip
-- Bloom filter add / has + serialise / deserialise
-- Sorted table binary-search hit and miss
-- End-to-end miss path (random key against the real bloom)
-- Planted hit path (genesis hash160 → balance)
+## 🧬 Project Architecture
+
+```text
+QuantumSatoshiGuesser/
+│
+├── index.html
+│
+├── src/
+│   ├── main.js
+│   │
+│   ├── game/
+│   │   ├── crypto.js
+│   │   ├── bloom.js
+│   │   ├── wallet-table.js
+│   │   ├── wallets.js
+│   │   └── spin.js
+│   │
+│   ├── ui/
+│   │   ├── log.js
+│   │   ├── slot-classic.js
+│   │   ├── slot-realistic.js
+│   │   └── win-dialog.js
+│   │
+│   ├── audio/
+│   │   └── audio.js
+│   │
+│   └── styles/
+│       ├── main.css
+│       └── slot.css
+│
+├── data/
+│   └── wallets.csv
+│
+├── scripts/
+│   ├── fetch-patoshi.js
+│   ├── build-wallet-set.js
+│   └── bench-spin.js
+│
+├── public/
+│   ├── data/
+│   └── audio/
+│
+├── tests/
+│   ├── crypto.test.js
+│   ├── wallets.test.js
+│   └── spin.test.js
+│
+├── PLAN.md
+└── package.json
+```
+
+### Core Components
+
+| Component | Function |
+|---|---|
+| `crypto.js` | Private key generation, secp256k1 derivation, HASH160, P2PKH and WIF |
+| `bloom.js` | Bloom filter serialization, membership checks and insertion |
+| `wallet-table.js` | Sorted binary wallet index and binary search |
+| `wallets.js` | Lazy loading and exact wallet verification |
+| `spin.js` | Candidate generation and one-spin execution |
+| `main.js` | Application entry point, audio and game loop |
+| `slot-classic.js` | Three-reel interface |
+| `slot-realistic.js` | 64-character hexadecimal key display |
+| `win-dialog.js` | Match modal, confetti and clipboard functionality |
 
 ---
 
-## Performance
+## 🏦 The Satoshi Wallet Dataset
 
-Benchmark (`npm run bench` — well, `node scripts/bench-spin.js`):
+The canonical dataset is maintained in:
 
+`data/wallets.csv`
+
+Format:
+
+```csv
+# comments and blank lines supported
+address,balance_btc[,note]
+
+1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa,50.0,Genesis
+12c6DSiU4Rq3P4ZxziKxzrL5LmMBrzjrJX,50.0
+1HLoD9E4SDFFPDiYfNYnkBLQ85Y51J3Zb1
 ```
-spins:                 5000
-address set size:      134790 bytes (1078320 bits, k=30)
-bloom hits (FPs):      0
-derive (secp+hash):    avg 0.391 ms/spin
-bloom check (×2):      avg 0.004 ms/spin
-total per spin:        avg 0.396 ms/spin
-throughput:            ~2490 spins/sec
-```
 
-The Bloom check is **independent of address-set size** — k=30 hash lookups
-regardless of n. 99% of per-spin cost is the elliptic-curve point
-multiplication. The data set could grow 100× and you'd notice the page
-being heavier on first load and absolutely nothing else at runtime.
+The documented dataset contains:
 
----
+- **21,954 unique addresses**
+- **21,953 Patoshi-pattern coinbase addresses**
+- **1 Bitcoin genesis address**
+- **1,097,702.49 BTC** in attributed balances
 
-## Deploy to Cloudflare Pages
+These are curated attributions, not proof that every listed wallet belongs to Satoshi Nakamoto.
 
-This is a static site — no Workers, no Durable Objects, no R2.
+### Dataset Source
 
-### Path A — Pages + Git (recommended)
+The application uses the curated dataset distributed by:
 
-1. Push the repo to GitHub.
-2. Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** → connect repo.
-3. Build settings:
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-   - Root directory: (blank)
-4. Save and deploy. Auto-redeploys on every push.
-5. **Custom domain** → add `satoshiguesser.com` and `www.satoshiguesser.com`. If the
-   domain is in your Cloudflare account, DNS auto-wires.
+[bensig/patoshi-addresses](https://github.com/bensig/patoshi-addresses)
 
-### Path B — Wrangler direct upload
+Originally associated with research by Sergio Demian Lerner and subsequent curation by Jameson Lopp.
+
+The fetch script:
+
+1. Downloads the upstream CSV.
+2. Decodes uncompressed P2PK public keys.
+3. Derives their corresponding P2PKH addresses.
+4. Aggregates duplicate addresses.
+5. Adds the genesis address as a supplementary target.
+6. Generates a sorted CSV for the application.
+
+### Regenerating the Dataset
 
 ```bash
-npm install -D wrangler
-npx wrangler login
-npm run build
-npx wrangler pages deploy dist --project-name satoshi-guesser
+npm run fetch:patoshi
+npm run build:wallets
 ```
 
-### Pre-flight
+### Build-Time Artifacts
 
-- `data/wallets.csv` is committed (build needs it).
-- `public/data/*.bin` and `wallet-stats.json` are gitignored — they
-  regenerate via the `prebuild` hook in CI.
-- Node 22 LTS or newer (Pages default works).
-
----
-
-## The odds, for context
-
-```
-keyspace        = 2^256              ≈ 1.158 × 10⁷⁷ valid private keys
-satoshi addrs   = 21,954
-odds per spin   = 21,954 / 2^256     ≈ 1 in 5.27 × 10⁷²
-```
-
-For scale: about **10 million times harder** than picking one specific
-atom from the entire observable universe. At one spin per millisecond
-(faster than this app runs), you'd expect a hit roughly once per
-1.7 × 10⁶² years — about 10⁵² times the current age of the universe. The
-heat death of the universe occurs first, by a comically wide margin.
-
----
-
-## Credits
-
-- **Sergio Demian Lerner** — discoverer of the Patoshi pattern.
-- **Jameson Lopp** — curated dataset.
-- **[bensig/patoshi-addresses](https://github.com/bensig/patoshi-addresses)**
-  — distribution of the curated CSV used by the fetch script.
-- **[@noble/secp256k1](https://github.com/paulmillr/noble-secp256k1),
-  [@noble/hashes](https://github.com/paulmillr/noble-hashes),
-  [@scure/base](https://github.com/paulmillr/scure-base)** — Paul Miller's
-  audited, dependency-free crypto primitives.
-- **[canvas-confetti](https://github.com/catdad/canvas-confetti)** — the
-  confetti.
-
----
-
-## License
-
-MIT
+| File | Format | Size |
+|---|---|---:|
+| `satoshi-bloom.bin` | Bloom filter, m = 1,078,320 bits, k = 30 | 135 KB |
+| `s
