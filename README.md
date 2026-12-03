@@ -1,4 +1,4 @@
-# ⚛️ Quantum Satoshi Guesser
+# ⚛️ Quantum Wallet Guesser
 
 ### The Quantum Search for Satoshi Nakamoto's Lost Bitcoin Keys
 
@@ -6,7 +6,7 @@ A quantum-inspired cryptographic experiment exploring the search for Satoshi Nak
 
 **21,954 target wallets. 256-bit cryptographic keyspace. Astronomically improbable odds.**
 
-Quantum Satoshi Guesser combines elliptic-curve cryptography, probabilistic search techniques, quantum-computing concepts, and Bitcoin address verification to create an interactive experiment in the search for Satoshi Nakamoto's legendary Bitcoin wallets.
+Quantum Wallet Guesser combines elliptic-curve cryptography, probabilistic search techniques, quantum-computing concepts, and Bitcoin address verification to create an interactive experiment in the search for Satoshi Nakamoto's legendary Bitcoin wallets.
 
 Every spin generates a cryptographically random 256-bit candidate, derives its corresponding Bitcoin public key and address using the secp256k1 elliptic curve, and checks the result against a curated collection of approximately 22,000 Patoshi-pattern coinbase addresses and the Bitcoin genesis address.
 
@@ -28,7 +28,7 @@ Quantum algorithms such as Shor's algorithm theoretically threaten elliptic-curv
 
 Grover's algorithm also provides a theoretical quadratic speedup for unstructured search.
 
-Quantum Satoshi Guesser explores these concepts through an interactive cryptographic search experiment.
+Quantum Wallet Guesser explores these concepts through an interactive cryptographic search experiment.
 
 **The underlying implementation currently performs classical cryptographic key generation and verification. It does not claim to run on quantum hardware or execute Shor's or Grover's algorithms.** The quantum-computing component is conceptual and exploratory, illustrating the relationship between quantum computation, cryptographic security, and Bitcoin's keyspace.
 
