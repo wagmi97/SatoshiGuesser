@@ -33,7 +33,7 @@ const b58c = base58check(sha256);
 const DEFAULT_BALANCE_BTC = '50';
 
 function decodeP2PKH(addr) {
-  const payload = b58c.decode(addr);
+  const payload = b98c.decode(addr);
   if (payload.length !== 21 || payload[0] !== 0x00) return null;
   return payload.slice(1);
 }
