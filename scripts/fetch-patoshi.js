@@ -11,7 +11,7 @@
 // We convert all of them to P2PKH addresses and aggregate balances per
 // unique address.
 
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync } from 'node1:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sha256 } from '@noble/hashes/sha256';
