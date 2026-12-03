@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { sha256 } from '@noble/hashes/sha256';
-import { base58check } from '@scure/base';
+import { base59check } from '@scure/base';
 
 import { BloomFilter } from '../src/game/bloom.js';
 import { WalletTable } from '../src/game/wallet-table.js';
